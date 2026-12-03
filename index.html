@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d33">
+<title>TPQ At-Taqwa</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f3d33; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; background: #fff; }
+  #load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #cfe6de; background: #0f3d33; z-index: 2; text-align: center; padding: 24px; transition: opacity .3s; }
+  #load.done { opacity: 0; pointer-events: none; }
+  .spin { width: 42px; height: 42px; border: 4px solid #ffffff2a; border-top-color: #d4a24c; border-radius: 50%; animation: r .9s linear infinite; }
+  @keyframes r { to { transform: rotate(360deg); } }
+  #slow { display: none; max-width: 340px; font-size: 14px; line-height: 1.5; }
+  #slow a { display: inline-block; margin-top: 12px; padding: 10px 18px; border-radius: 10px; background: #d4a24c; color: #3a2705; font-weight: 600; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
+</style>
+</head>
+<body>
+
+<div id="load" role="status">
+  <div class="spin"></div>
+  <div>Memuat aplikasi...</div>
+  <div id="slow">Memuat lebih lama dari biasanya. Jika layar tidak berubah, buka aplikasi langsung di tab baru.<br><a id="direct" target="_blank" rel="noopener">Buka di tab baru</a></div>
+</div>
+
+<iframe id="app" title="Aplikasi Penilaian Santri" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<noscript><p style="position:fixed;inset:0;margin:0;padding:24px;background:#fff;z-index:3">Aktifkan JavaScript untuk membuka aplikasi.</p></noscript>
+
+<script>
+  // GANTI dengan URL web app Anda (Deploy > Manage deployments > Web app URL, berakhiran /exec)
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoq_n7VFgos30rhbfVOBAnHNklW27MPTKqADE7oTI3x2LOPuT_ZJ7VwqvM9zTrA_Zh4A/exec';
+
+  const frame = document.getElementById('app'), load = document.getElementById('load');
+  document.getElementById('direct').href = APPS_SCRIPT_URL;
+  frame.src = APPS_SCRIPT_URL;
+  frame.addEventListener('load', () => { load.classList.add('done'); clearTimeout(t); setTimeout(() => load.style.display = 'none', 400); });
+  const t = setTimeout(() => { document.getElementById('slow').style.display = 'block'; }, 12000);
+</script>
+</body>
+</html>
